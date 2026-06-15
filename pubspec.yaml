@@ -1,0 +1,123 @@
+name: appointment_booking
+description: "Appointment Booking Demo"
+
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+    
+  cupertino_icons:
+  cached_network_image:
+  flutter_animate:
+  flutter_svg:
+  slide_to_act:
+  gradient_borders:
+  action_slider:
+  font_awesome_flutter:
+  bottom_picker:
+  country_code_picker:
+  dropdown_button2:
+  flutter_slidable:
+  gap:
+  table_calendar:
+  syncfusion_flutter_sliders:
+  svg_flutter:
+  get:
+  dio: ^5.4.0
+  weekly_date_picker:
+  intl:
+  persistent_bottom_nav_bar:
+  carousel_slider:
+  pinput:
+  bottom_navy_bar:
+  stylish_bottom_bar:
+  shared_preferences:
+  bounce:
+  smooth_page_indicator:
+  syncfusion_flutter_charts:
+  fl_chart:
+  draggable_home:
+  wheel_slider:
+  flutter_advanced_drawer:
+  tap_to_expand:
+  flutter_staggered_grid_view:
+  easy_stepper:
+  syncfusion_flutter_calendar:
+  swipe_cards:
+  google_fonts:
+  simple_gradient_text:
+  supabase_flutter:
+  google_sign_in:
+  app_links:
+  permission_handler:
+  image_picker:
+  flutter_image_compress:
+  video_compress:
+  path_provider:
+  path:
+  lottie:
+  infinite_scroll_pagination:
+  share_plus:
+  shimmer:
+  video_player:
+  change_app_package_name:
+  animate_do:
+  animation_list:
+  connectivity_plus:
+  url_launcher:
+  webview_flutter:
+  webview_flutter_android:
+  flutter_inappwebview:
+  get_storage:
+  flutter_map:
+  latlong2:
+  geolocator:
+  fluttertoast:
+  workmanager:
+  flutter_ruler_picker:
+
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    # - assets/fonts/
+    # - assets/logos/
+
+
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Light.ttf
+  #         weight: 300  
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #         weight: 400     
+  #       - asset: assets/fonts/Poppins-Medium.ttf
+  #         weight: 500  
+  #       - asset: assets/fonts/Poppins-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/Poppins-ExtraBold.ttf
+  #         weight: 800      
+  #       - asset: assets/fonts/Poppins-Black.ttf
+  #         weight: 900                    
+
+flutter_assets:
+  assets_path: assets/
+  output_path: lib/generated/
+  filename: assets.dart
+  field_prefix: ""
