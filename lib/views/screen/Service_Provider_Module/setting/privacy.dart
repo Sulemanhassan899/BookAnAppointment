@@ -17,7 +17,9 @@ class PrivacyPolicyScreen extends StatefulWidget {
 class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       appBar: CustomAppBarSimpleGreen(
         showLeading: true,
         title: "Privacy Policy",

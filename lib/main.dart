@@ -23,12 +23,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ThemeController>(
       builder: (controller) => GetMaterialApp(
-        theme: ThemeData(useMaterial3: true, scaffoldBackgroundColor: kWhite),
+        theme: ThemeData(
+          useMaterial3: true,
+          scaffoldBackgroundColor: kbackground,
+        ),
 
         debugShowCheckedModeBanner: false,
         debugShowMaterialGrid: false,
-        // initialRoute: AppLinks.SplashScreen,
-        // getPages: AppRoutes.pages,
+        initialRoute: AppLinks.SplashScreen,
+        getPages: AppRoutes.pages,
         home: ProviderBottomNavBar(),
         defaultTransition: Transition.fadeIn,
         transitionDuration: const Duration(milliseconds: 500),

@@ -59,8 +59,10 @@ class _ScheduleDashboardScreenState extends State<ScheduleDashboardScreen> {
   Widget build(BuildContext context) {
     final bool canBook = _selectedSlot != null;
 
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       body: AnimatedListView(
         padding: const EdgeInsets.all(10),
         children: [

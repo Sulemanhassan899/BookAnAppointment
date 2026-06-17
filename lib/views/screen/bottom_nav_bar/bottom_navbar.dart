@@ -49,7 +49,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       body: IndexedStack(index: currentIndex, children: screens),
 
       // ─────────────────────────────────────────────

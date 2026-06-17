@@ -34,8 +34,10 @@ class EventDetailScreen extends StatelessWidget {
     final bool isMissed = status == "missed";
     final bool isToday = status == "today";
 
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       appBar: AppBar(title: const Text("Event Details")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

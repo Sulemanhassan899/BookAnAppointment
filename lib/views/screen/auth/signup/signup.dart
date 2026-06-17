@@ -30,8 +30,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       body: AnimatedListView(
         padding: AppSizes.DEFAULT,
         children: [

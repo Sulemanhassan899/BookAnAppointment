@@ -586,6 +586,10 @@ class Assets {
   /// assets/images/trash_new.png
   static const String imagesTrashNew = "assets/images/trash_new.png";
 
+  /// Assets for imagesTwitter
+  /// assets/images/twitter.png
+  static const String imagesTwitter = "assets/images/twitter.png";
+
   /// Assets for imagesUnhideEye
   /// assets/images/unhide_eye.png
   static const String imagesUnhideEye = "assets/images/unhide_eye.png";
@@ -610,8 +614,16 @@ class Assets {
   /// assets/images/wallet.png
   static const String imagesWallet = "assets/images/wallet.png";
 
+  /// Assets for imagesWebsite
+  /// assets/images/website.png
+  static const String imagesWebsite = "assets/images/website.png";
+
   /// Assets for imagesWhatsapp
   /// assets/images/whatsapp.png
   static const String imagesWhatsapp = "assets/images/whatsapp.png";
+
+  /// Assets for imagesYoutube
+  /// assets/images/youtube.png
+  static const String imagesYoutube = "assets/images/youtube.png";
 }
 

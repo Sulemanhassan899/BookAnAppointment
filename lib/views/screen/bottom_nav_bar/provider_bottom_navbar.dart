@@ -1,12 +1,14 @@
-import 'package:appointment_booking/views/screen/Service_Provider_Module/apointment_dashboard.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/appointments/apointment_dashboard.dart'
+    hide Scaffold;
+import 'package:appointment_booking/views/screen/Service_Provider_Module/history/patient_history_screen.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/home/provider_dashboard.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/profile_main.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:appointment_booking/constants/all_colors.dart';
 
-// Screens
-import 'package:appointment_booking/views/screen/Service_Provider_Module/provider_dashboard.dart';
 import 'package:appointment_booking/views/screen/User Module/schedule/schedule_dashboard.dart';
 import 'package:appointment_booking/views/screen/User Module/status/status_dashboard.dart';
 import 'package:appointment_booking/views/screen/User Module/setting/profile_main.dart';
@@ -33,8 +35,8 @@ class _ProviderBottomNavBarState extends State<ProviderBottomNavBar> {
   final List<Widget> screens = [
     ProviderDashboardScreen(),
     AppoitmentDashboardScreen(),
-    ProviderDashboardScreen(),
-    ProviderDashboardScreen(),
+    HistoryDashboardScreen(),
+    ProviderSettingMainScreen(),
   ];
 
   // ✅ ICONS instead of images

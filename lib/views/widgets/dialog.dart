@@ -1,3 +1,4 @@
+import 'package:appointment_booking/views/widgets/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -5,7 +6,6 @@ import 'package:appointment_booking/constants/all_colors.dart';
 import 'package:appointment_booking/views/widgets/common_image_view_widget.dart';
 import 'package:appointment_booking/views/widgets/custom_dropdown.dart';
 import 'package:appointment_booking/views/widgets/my_button.dart';
-import 'package:appointment_booking/views/widgets/my_textfeild.dart';
 import 'package:appointment_booking/views/widgets/text_widget.dart';
 
 class CommonDialog {
@@ -84,10 +84,14 @@ class CommonDialog {
                           textControllers.length,
                           (index) => Column(
                             children: [
-                              TextWidgetField2(
-                                hint: textFieldHints[index],
+                               CustomTextField(
+                                backgroundColor: kWhite,
+                                hintTextFontColor: kSubText2,
+                                hintTextFontSize: 16,
+                                hintText: textFieldHints[index],
                                 controller: textControllers[index],
                               ),
+                             
                               const Gap(12),
                             ],
                           ),

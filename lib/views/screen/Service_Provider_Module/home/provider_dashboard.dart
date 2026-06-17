@@ -27,8 +27,10 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       body: AnimatedListView(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [

@@ -3,7 +3,12 @@ import 'package:appointment_booking/constants/app_sizes.dart';
 import 'package:appointment_booking/generated/assets.dart';
 import 'package:appointment_booking/views/screen/dialogs/dialogs.dart';
 import 'package:appointment_booking/views/screen/User%20Module/setting/change_password.dart';
-import 'package:appointment_booking/views/screen/User%20Module/setting/edit_profile.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/edit_profile.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/manage_locations.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/manage_staff.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/manage_availability.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/manage_subscription.dart';
+import 'package:appointment_booking/views/screen/Service_Provider_Module/setting/manage_payment_methods.dart';
 import 'package:appointment_booking/views/screen/User%20Module/setting/privacy.dart';
 import 'package:appointment_booking/views/screen/User%20Module/setting/settings_notification.dart';
 import 'package:appointment_booking/views/screen/User%20Module/setting/terms.dart';
@@ -18,21 +23,27 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class SettingMainScreen extends StatefulWidget {
-  const SettingMainScreen({super.key});
+class ProviderSettingMainScreen extends StatefulWidget {
+  const ProviderSettingMainScreen({super.key});
 
   @override
-  State<SettingMainScreen> createState() => _SettingMainScreenState();
+  State<ProviderSettingMainScreen> createState() =>
+      _ProviderSettingMainScreenState();
 }
 
-class _SettingMainScreenState extends State<SettingMainScreen> {
+class _ProviderSettingMainScreenState extends State<ProviderSettingMainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarSimpleBlue(title: "User profile"),
+      backgroundColor: kbackground,
+      appBar: CustomAppBarSimpleGreen(
+        title: "User profile",
+        showLeading: false,
+      ),
       body: AnimatedListView(
-        padding: AppSizes.DEFAULT,
+        padding: EdgeInsets.symmetric(horizontal: 16),
         children: [
+          // ───────── PROFILE HEADER (UNCHANGED) ─────────
           SizedBox(
             height: 260,
             child: Stack(
@@ -54,24 +65,20 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
                       color: kPrimaryColor.withOpacity(0.2),
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const SizedBox(height: 30), // space for avatar
+                        const SizedBox(height: 30),
                         TextWidget(
                           text: "Sameul smith",
                           size: 20,
                           paddingBottom: 6,
                           weight: FontWeight.w600,
                         ),
-
                         TextWidget(
                           text: "Samuel@gmail.com",
                           size: 14,
                           paddingBottom: 16,
                           color: kSubText,
-                          weight: FontWeight.w400,
                         ),
-
                         MyButton(
                           buttonText: "Edit Profile",
                           backgroundColor: kPrimaryColor,
@@ -91,13 +98,71 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
               ],
             ),
           ),
-          TextWidget(
-            paddingTop: 16,
-            text: "Support",
-            size: 16,
-            paddingBottom: 16,
-            weight: FontWeight.w700,
+
+          /// ───────── SECTION 1 ─────────
+          _sectionTitle("ACCOUNT & PROFILE"),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const EditProfileScreen());
+            },
+            img: Assets.imagesPrivacy,
+            text: "Public Profile",
+            subText: "Manage how patients see you",
           ),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const ManageLocationsScreen());
+            },
+            img: Assets.imagesTerms,
+            text: "Locations",
+            subText: "Branch and clinic addresses",
+          ),
+
+          /// ───────── SECTION 2 ─────────
+          _sectionTitle("OPERATIONS"),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const ManageAvailabilityScreen());
+            },
+            img: Assets.imagesNotificationBlack,
+            text: "Availability",
+            subText: "Set working hours and breaks",
+          ),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const ManageStaffScreen());
+            },
+            img: Assets.imagesPrivacy,
+            text: "Staff",
+            subText: "Team members and permissions",
+          ),
+
+          /// ───────── SECTION 3 ─────────
+          _sectionTitle("FINANCE & BILLING"),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const ManageSubscriptionScreen());
+            },
+            img: Assets.imagesTerms,
+            text: "Subscription & Payments",
+          ),
+
+          ProfileRow(
+            OnTap: () {
+              Get.to(() => const ManagePaymentMethodsScreen());
+            },
+            img: Assets.imagesNotificationBlack,
+            text: "Payment Methods",
+          ),
+
+          /// ───────── SUPPORT (YOUR OLD ITEMS) ─────────
+          _sectionTitle("SUPPORT"),
+
           ProfileRow(
             OnTap: () {
               Get.to(() => PrivacyPolicyScreen());
@@ -105,13 +170,7 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
             img: Assets.imagesPrivacy,
             text: "Privacy Policy",
           ),
-          ProfileRow(
-            OnTap: () {
-              Get.to(() => ChangePasswordScreen());
-            },
-            img: Assets.imagesPasswordKey,
-            text: "Change Password",
-          ),
+
           ProfileRow(
             OnTap: () {
               Get.to(() => TermsScreen());
@@ -119,6 +178,7 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
             img: Assets.imagesTerms,
             text: "Terms & Conditions",
           ),
+
           ProfileRow(
             OnTap: () {
               Get.to(() => SettingsNotificationScreen());
@@ -134,7 +194,8 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
             img: Assets.imagesLogoutNew,
             text: "Logout",
           ),
-          Gap(20),
+
+          const Gap(20),
         ],
       ),
     );
@@ -144,6 +205,7 @@ class _SettingMainScreenState extends State<SettingMainScreen> {
 class ProfileRow extends StatelessWidget {
   final String img;
   final String text;
+  final String? subText;
   final VoidCallback OnTap;
 
   const ProfileRow({
@@ -151,6 +213,7 @@ class ProfileRow extends StatelessWidget {
     required this.img,
     required this.text,
     required this.OnTap,
+    this.subText,
   });
 
   @override
@@ -158,26 +221,56 @@ class ProfileRow extends StatelessWidget {
     return Bounce(
       onTap: OnTap,
       child: Container(
-        padding: EdgeInsets.all(10),
-        margin: EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: kPrimaryColor),
-        ),
-        child: AnimatedRow(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              spacing: 6,
-              children: [
-                CommonImageView(imagePath: img, height: 24),
-                TextWidget(text: text, size: 14, weight: FontWeight.w500),
-              ],
+          color: kWhite,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: kBorderColor.withOpacity(0.2)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            CommonImageView(imagePath: Assets.imagesArrowRight, height: 24),
+          ],
+        ),
+        child: Row(
+          children: [
+            /// ICON CIRCLE (LIKE IMAGE)
+            CommonImageView(imagePath: img, height: 40),
+
+            const Gap(12),
+
+            /// TEXTS
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TextWidget(text: text, size: 15, weight: FontWeight.w600),
+                  if (subText != null)
+                    TextWidget(text: subText!, size: 12, color: kSubText),
+                ],
+              ),
+            ),
+
+            /// ARROW
+            Icon(Icons.arrow_forward_ios, size: 16, color: kSubText),
           ],
         ),
       ),
     );
   }
+}
+
+Widget _sectionTitle(String title) {
+  return Padding(
+    padding: const EdgeInsets.only(top: 16, bottom: 12),
+    child: TextWidget(
+      text: title,
+      size: 13,
+      weight: FontWeight.w600,
+      color: kSubText,
+    ),
+  );
 }

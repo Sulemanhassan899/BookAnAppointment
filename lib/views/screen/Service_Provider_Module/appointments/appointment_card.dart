@@ -1,9 +1,11 @@
+
+import 'package:appointment_booking/views/screen/Service_Provider_Module/appointments/appointment_detail_screen.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:appointment_booking/constants/all_colors.dart';
 import 'package:appointment_booking/models/patient_appointment.dart';
 import 'package:appointment_booking/views/widgets/text_widget.dart';
-import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 class AppointmentCard extends StatelessWidget {
   final PatientAppointment item;
@@ -20,7 +22,10 @@ class AppointmentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Bounce(
-      onTap: () {},
+      onTap: () {
+        Get.to(() => AppointmentDetailScreen(item: item));
+      },
+
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
@@ -78,29 +83,24 @@ class AppointmentCard extends StatelessWidget {
 
             // BOTTOM ROW
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      item.bill.toLowerCase() == "paid"
-                          ? Icons.check_circle
-                          : Icons.pending,
-                      size: 18,
-                      color: item.bill.toLowerCase() == "paid"
-                          ? Colors.green
-                          : Colors.orange,
-                    ),
-                    const SizedBox(width: 6),
-                    TextWidget(
-                      text: item.bill,
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: item.bill.toLowerCase() == "paid"
-                          ? Colors.green
-                          : Colors.orange,
-                    ),
-                  ],
+                Icon(
+                  item.bill.toLowerCase() == "paid"
+                      ? Icons.check_circle
+                      : Icons.pending,
+                  size: 18,
+                  color: item.bill.toLowerCase() == "paid"
+                      ? Colors.green
+                      : Colors.orange,
+                ),
+                const SizedBox(width: 6),
+                TextWidget(
+                  text: item.bill,
+                  size: 12,
+                  weight: FontWeight.w600,
+                  color: item.bill.toLowerCase() == "paid"
+                      ? Colors.green
+                      : Colors.orange,
                 ),
               ],
             ),

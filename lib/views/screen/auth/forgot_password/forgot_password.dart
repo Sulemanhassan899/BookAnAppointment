@@ -26,8 +26,10 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       body: AnimatedColumn(
         padding: AppSizes.DEFAULT,
         mainAxisAlignment: MainAxisAlignment.start,

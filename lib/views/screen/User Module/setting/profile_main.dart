@@ -28,7 +28,9 @@ class SettingMainScreen extends StatefulWidget {
 class _SettingMainScreenState extends State<SettingMainScreen> {
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       appBar: CustomAppBarSimpleBlue(title: "User profile"),
       body: AnimatedListView(
         padding: AppSizes.DEFAULT,

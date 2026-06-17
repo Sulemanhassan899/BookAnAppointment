@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:appointment_booking/views/widgets/custom_textfield.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -7,9 +8,7 @@ import 'package:get/get.dart';
 import 'package:appointment_booking/constants/all_colors.dart';
 import 'package:appointment_booking/views/widgets/common_image_view_widget.dart';
 import 'package:appointment_booking/views/widgets/custom_dropdown.dart';
-import 'package:appointment_booking/views/widgets/double_white_contianers.dart';
 import 'package:appointment_booking/views/widgets/my_button.dart';
-import 'package:appointment_booking/views/widgets/my_textfeild.dart';
 import 'package:appointment_booking/views/widgets/text_widget.dart';
 
 class CommonBottomSheet extends StatelessWidget {
@@ -97,12 +96,8 @@ class CommonBottomSheet extends StatelessWidget {
         enableDrag: true,
         StatefulBuilder(
           builder: (context, setState) {
-            return DoubleWhiteContainers(
-              height: height,
-              mainColor: mainColor,
-              topColor: topColor,
-              handleHeight: handleHeight,
-              borderRadius: borderRadius,
+            return Container(
+             
               child: Padding(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.of(context).viewInsets.bottom + 24,
@@ -147,12 +142,11 @@ class CommonBottomSheet extends StatelessWidget {
                           textControllers.length,
                           (index) => Column(
                             children: [
-                              TextWidgetField2(
+                              CustomTextField(
                                 backgroundColor: kWhite,
-                                hintColor: kSubText2,
-                                hintsize: 16,
-                                hintWeight: FontWeight.w400,
-                                hint: textFieldHints[index],
+                                hintTextFontColor: kSubText2,
+                                hintTextFontSize: 16,
+                                hintText: textFieldHints[index],
                                 controller: textControllers[index],
                               ),
                               const Gap(12),
@@ -347,12 +341,11 @@ class CommonBottomSheet2 extends StatelessWidget {
                           textControllers.length,
                           (index) => Column(
                             children: [
-                              TextWidgetField2(
+                              CustomTextField(
                                 backgroundColor: kWhite,
-                                hintColor: kSubText2,
-                                hintsize: 16,
-                                hintWeight: FontWeight.w400,
-                                hint: textFieldHints[index],
+                                hintTextFontColor: kSubText2,
+                                hintTextFontSize: 16,
+                                hintText: textFieldHints[index],
                                 controller: textControllers[index],
                               ),
                               const Gap(12),

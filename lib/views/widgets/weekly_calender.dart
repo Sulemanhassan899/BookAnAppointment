@@ -115,7 +115,7 @@ class _WeeklyCalendarState extends State<WeeklyCalendar> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            TextWidget(text: "Schedule", size: 18, weight: FontWeight.bold),
+            TextWidget(text: "Appointments", size: 18, weight: FontWeight.bold),
 
             Row(
               children: [
@@ -170,6 +170,7 @@ class _WeeklyCalendarState extends State<WeeklyCalendar> {
   }
 
   /// ================= DAYS STRIP =================
+  
   Widget _buildDays(List<DateTime> days) {
     return ListView.builder(
       controller: _dayScrollController,

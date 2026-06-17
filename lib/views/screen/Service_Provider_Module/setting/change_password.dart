@@ -41,6 +41,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         }
       },
       child: Scaffold(
+        backgroundColor: kbackground,
         bottomNavigationBar: CustomBottomNavigationBarWidget(
           children: [
             Padding(

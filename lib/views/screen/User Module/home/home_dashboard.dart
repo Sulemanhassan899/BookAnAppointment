@@ -202,8 +202,10 @@ class _UserDashboardScreenState extends State<UserDashboardScreen>
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
       backgroundColor: kbackground,
+
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(

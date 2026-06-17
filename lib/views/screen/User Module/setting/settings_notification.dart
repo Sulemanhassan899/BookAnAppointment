@@ -24,7 +24,9 @@ class _SettingsNotificationScreenState
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       appBar: CustomAppBarSimpleGreen(
         title: "Notification settings",
         showLeading: true,

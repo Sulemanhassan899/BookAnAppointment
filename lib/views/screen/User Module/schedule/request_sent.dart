@@ -15,10 +15,12 @@ class RequestSentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       appBar: CustomAppBarSimpleGreen(title: "Request Send "),
 
-      backgroundColor: kbackground,
+
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

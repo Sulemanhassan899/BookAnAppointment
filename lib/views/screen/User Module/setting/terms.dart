@@ -17,7 +17,9 @@ class TermsScreen extends StatefulWidget {
 class _TermsScreenState extends State<TermsScreen> {
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
+      backgroundColor: kbackground,
       appBar: CustomAppBarSimpleGreen(
         showLeading: true,
         title: "Terms & conditions",
